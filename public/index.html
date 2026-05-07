@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Truck Track Real App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginView" class="screen center">
+    <div class="login-card">
+      <h1>🚚 Truck Track</h1>
+      <p>Real App Starter: backend, database, auth, subscriptions, and role access.</p>
+      <form id="loginForm">
+        <input id="loginEmail" type="email" placeholder="Email" required />
+        <input id="loginPassword" type="password" placeholder="Password" required />
+        <button>Login</button>
+      </form>
+      <div class="hint">
+        First run Super Admin:<br />
+        <b>admin@trucktrack.local</b><br />
+        <b>ChangeMe123!</b>
+      </div>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <header>
+      <div>
+        <h1>Truck Track</h1>
+        <p id="userInfo"></p>
+      </div>
+      <button id="logoutBtn" class="danger">Logout</button>
+    </header>
+
+    <nav id="navTabs"></nav>
+
+    <main>
+      <section id="dashboard" class="panel active">
+        <h2>Dashboard</h2>
+        <div id="subscriptionBanner" class="banner hidden"></div>
+        <div class="cards">
+          <div class="card"><span>Total Loads</span><b id="mLoads">0</b></div>
+          <div class="card"><span>Total Income</span><b id="mIncome">₱0</b></div>
+          <div class="card"><span>Total Expenses</span><b id="mExpenses">₱0</b></div>
+          <div class="card"><span>Net Profit</span><b id="mProfit">₱0</b></div>
+          <div class="card"><span>Receivables</span><b id="mReceivables">₱0</b></div>
+        </div>
+      </section>
+
+      <section id="superadmin" class="panel">
+        <h2>Super Admin: Subscriber Companies</h2>
+        <form id="companyForm" class="grid-form">
+          <input name="name" placeholder="Company name" required />
+          <input name="email" type="email" placeholder="Company owner email" required />
+          <input name="owner_password" type="password" placeholder="Owner password" required />
+          <input name="phone" placeholder="Phone" />
+          <input name="address" placeholder="Address" />
+          <button>Add Company + 14-day Trial</button>
+        </form>
+        <h3>Payment Verification</h3>
+        <div id="paymentsTable"></div>
+        <h3>Companies</h3>
+        <div id="companiesTable"></div>
+      </section>
+
+      <section id="subscription" class="panel">
+        <h2>Subscription</h2>
+        <div id="plans" class="plans"></div>
+        <form id="manualPaymentForm" class="grid-form" enctype="multipart/form-data">
+          <select name="plan" required>
+            <option value="monthly">Monthly - ₱799</option>
+            <option value="quarterly">Quarterly - ₱2,397</option>
+            <option value="semi_annual">Semi-Annual - ₱4,794</option>
+            <option value="annual">Annual - ₱9,588</option>
+          </select>
+          <select name="method" required>
+            <option>GCash</option>
+            <option>Maya</option>
+            <option>Bank Transfer</option>
+          </select>
+          <input name="reference_no" placeholder="Payment reference number" />
+          <input name="proof" type="file" accept="image/*,.pdf" />
+          <input name="notes" placeholder="Notes" />
+          <button>Submit Manual Payment</button>
+        </form>
+        <button id="paymongoBtn" class="success">Pay via PayMongo Checkout</button>
+        <p id="subscriptionMsg" class="msg"></p>
+      </section>
+
+      <section id="users" class="panel">
+        <h2>Users / Employees</h2>
+        <form id="userForm" class="grid-form">
+          <input name="name" placeholder="Name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Password" required />
+          <select name="role" required>
+            <option value="staff">Staff</option>
+            <option value="driver">Driver</option>
+            <option value="porter">Porter</option>
+          </select>
+          <input name="phone" placeholder="Phone" />
+          <input name="salary_rate" type="number" step="0.01" placeholder="Salary rate/percentage" />
+          <button>Create Account</button>
+        </form>
+        <div id="usersTable"></div>
+      </section>
+
+      <section id="trucks" class="panel">
+        <h2>Trucks</h2>
+        <form id="truckForm" class="grid-form">
+          <input name="plate_no" placeholder="Plate number" required />
+          <input name="truck_name" placeholder="Truck name" />
+          <input name="capacity" placeholder="Capacity" />
+          <select name="status"><option>active</option><option>maintenance</option></select>
+          <button>Add Truck</button>
+        </form>
+        <div id="trucksTable"></div>
+      </section>
+
+      <section id="loads" class="panel">
+        <h2>Load Monitoring</h2>
+        <form id="loadForm" class="grid-form owner-staff-only">
+          <input name="load_date" type="date" required />
+          <input name="customer_name" placeholder="Customer name" required />
+          <input name="material" placeholder="Material" required />
+          <input name="quarry_source" placeholder="Quarry source" />
+          <input name="delivery_location" placeholder="Delivery location" />
+          <select name="truck_id" id="loadTruck"></select>
+          <select name="driver_id" id="loadDriver"></select>
+          <select name="porter_id" id="loadPorter"></select>
+          <input name="quantity" type="number" step="0.01" placeholder="Quantity" value="1" />
+          <input name="quarry_cost" type="number" step="0.01" placeholder="Quarry cost per load" />
+          <input name="selling_price" type="number" step="0.01" placeholder="Selling price per load" />
+          <input name="other_expenses" type="number" step="0.01" placeholder="Other expenses" />
+          <select name="status"><option>Pending</option><option>Loaded</option><option>In Transit</option><option>Delivered</option><option>Cancelled</option></select>
+          <select name="payment_status"><option>Unpaid</option><option>Partial</option><option>Paid</option></select>
+          <input name="amount_paid" type="number" step="0.01" placeholder="Amount paid" />
+          <button>Add Load</button>
+        </form>
+        <div id="loadsTable"></div>
+      </section>
+
+      <section id="reports" class="panel">
+        <h2>Reports</h2>
+        <div id="reportsTable"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
